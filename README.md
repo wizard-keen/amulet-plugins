@@ -4,8 +4,9 @@ Operations for [Amulet Map Editor](https://www.amuletmc.com/), the Minecraft wor
 
 - **[Command Block Reader](#command-block-reader)**: every command block and chain, in run order.
 - **[NPC Reader](#npc-reader)**: every NPC's dialogue, buttons and commands, plus the functions and dialogue scenes they trigger. Bedrock only.
+- **[Structure Lister](#structure-lister)**: every structure saved inside a world with `/structure save`, and what's in it. Bedrock only.
 
-Both plugins only read the world. They never change anything.
+All three plugins only read the world. They never change anything.
 
 ## Command Block Reader
 
@@ -142,6 +143,39 @@ Amulet's normal entity loading doesn't see entities in current Bedrock worlds, s
 
 - Amulet 0.10.66 on Windows
 - A Bedrock Edition world (1.26.60) with 66 NPCs, 82 functions and 13 dialogue scenes
+
+## Structure Lister
+
+Lists every structure saved inside a Bedrock world with `/structure save ... disk`. Bedrock has no command to list them, so it's easy to lose track of what a world holds and what each structure is called. Bedrock only.
+
+For each structure, the report gives:
+
+- its full name, including the namespace the game added (typing `/structure save my_thing` stores it as `mystructure:my_thing`)
+- its size
+- the blocks in it
+- the entities in it, and for dropped items: the item, the count and any `can_place_on` / `can_destroy` rules (handy when items are handed out in adventure mode)
+
+### Example report
+
+```
+STRUCTURE: mystructure:reward_key
+  Size: [1, 1, 1]
+  Blocks: none
+  Entities: 1
+    - dropped item: minecraft:tripwire_hook x1  [can_place_on=['minecraft:gold_block']]
+```
+
+### Install and use
+
+Same as the others: put `structure_lister.py` in Amulet's `plugins\operations` folder, restart Amulet, open the world, then run **Structure Lister** from the Operations tab. The selection is ignored; the whole world is listed. Reports are saved to
+`...\AmuletMapEditor\plugins\structure_reports\`
+
+Save and quit the world in Minecraft before opening it in Amulet, so recently saved structures have been written to disk.
+
+### Tested with
+
+- Amulet 0.10.66 on Windows
+- A Bedrock Edition world (1.26.60) with 9 saved item structures
 
 ## Licence
 
